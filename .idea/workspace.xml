@@ -4,29 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f6b7d656-6054-4f64-be93-4e1ac76f5251" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/alunodestaque-pagina.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/database.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/cadastrar.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/cadastrarturmas.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/classificacao.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/cursoscadastrados.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/entrar.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/css/index.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/java_script/classificacao.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/java_script/cursoscadastrados.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/cadastrar.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/cadastrarturmas.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/classificacao.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/cursoscadastrados.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/entrar.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+    <list default="true" id="f6b7d656-6054-4f64-be93-4e1ac76f5251" name="Changes" comment="Primeira versao do site">
+      <change beforePath="$PROJECT_DIR$/templates/cursoscadastrados.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/cursoscadastrados.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -120,6 +99,19 @@
       <option name="presentableId" value="Default" />
       <updated>1774023258519</updated>
     </task>
+    <task id="LOCAL-00001" summary="Primeira versao do site">
+      <option name="closed" value="true" />
+      <created>1774030507983</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1774030507983</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Primeira versao do site" />
+    <option name="LAST_COMMIT_MESSAGE" value="Primeira versao do site" />
   </component>
 </project>
