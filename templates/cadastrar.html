@@ -1,7 +1,5 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <title>Cadastro</title>
@@ -9,20 +7,17 @@
 </head>
 
 <body>
-
     <div class="background">
         <div class="container">
-
             <div class="logo">
                 <img src="https://www.precisaocortelaser.com.br/wp-content/uploads/2020/07/logo-senai-1.png"
                     alt="Logo SENAI">
             </div>
 
             <div class="card">
-                <h2>CADASTRE-SE</h2>
+                <h2>CADASTRAR PROFESSOR</h2>
 
-                <form method="POST" action="{{ url_for('cadastrar') }}">
-
+                <form id="formCadastro" method="POST" action="{{ url_for('cadastrar') }}">
                     <div class="input">
                         <span>Nome</span>
                         <input type="text" name="nome">
@@ -38,18 +33,25 @@
                         <input type="password" name="senha">
                     </div>
 
+                    {% if erro %}
+                        <p class="mensagem-erro">{{ erro }}</p>
+                    {% endif %}
+
                     <button type="submit">CADASTRAR</button>
-
                 </form>
-
-                <p class="login">
-                    Já possui uma conta? <a href="{{ url_for('entrar') }}">Entrar</a>
-                </p>
-
             </div>
         </div>
+    </div>
 
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
 
+    <script>
+    document.getElementById("formCadastro").addEventListener("submit", function () {
+        document.getElementById("loading").classList.add("show");
+    });
+    </script>
 </body>
-
 </html>
+

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <title>Cadastro de Turmas</title>
@@ -8,10 +7,8 @@
 </head>
 
 <body>
-
     <div class="background">
         <div class="container">
-
             <div class="logo">
                 <img src="https://www.precisaocortelaser.com.br/wp-content/uploads/2020/07/logo-senai-1.png">
             </div>
@@ -19,8 +16,7 @@
             <div class="card">
                 <h2>CADASTRAR TURMA</h2>
 
-                <form method="POST" action="{{ url_for('cadastrar_turmas') }}" enctype="multipart/form-data">
-
+                <form id="formTurma" method="POST" action="{{ url_for('cadastrar_turmas') }}" enctype="multipart/form-data">
                     <div class="input">
                         <span>Turma</span>
                         <input type="text" name="turma" required>
@@ -33,14 +29,20 @@
                     </div>
 
                     <button type="submit">CADASTRAR</button>
-
                 </form>
-
             </div>
-
         </div>
     </div>
 
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <script>
+    document.getElementById("formTurma").addEventListener("submit", function () {
+        document.getElementById("loading").classList.add("show");
+    });
+    </script>
 </body>
 </html>
 

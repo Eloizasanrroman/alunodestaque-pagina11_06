@@ -1,20 +1,28 @@
+from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
+from werkzeug.security import check_password_hash, generate_password_hash
 import csv
 from collections import defaultdict
-import psycopg2
-
-
-def conectar():
-    return psycopg2.connect(
-        host="localhost",
-        database="alunosdestaques",
-        user="postgres",
-        password="1234"
-    )
+from database import get_connection
 
 
 app = Flask(__name__)
 app.secret_key = 'chave_secreta_para_sessoes'
+
+
+def login_required(func):
+    @wraps(func)
+    def decorated_function(*args, **kwargs):
+        if 'professor_id' not in session:
+            return redirect(url_for('entrar'))
+        return func(*args, **kwargs)
+    return decorated_function
+
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect(url_for('entrar'))
 
 
 @app.route('/')
@@ -28,47 +36,75 @@ def entrar():
         email = request.form['email']
         senha = request.form['senha']
 
-        conn = conectar()
+        if not email or not senha:
+            return render_template(
+                "entrar.html",
+                erro="Preencha todos os campos."
+            )
+
+        conn = get_connection()
         cur = conn.cursor()
-        cur.execute("SELECT id_professor, nome FROM professor WHERE email = %s AND senha = %s", (email, senha))
+        cur.execute("SELECT id_professor, nome, email FROM professor")
+
+        cur.execute(
+            "SELECT id_professor, nome, senha FROM professor WHERE email = %s",
+            (email,)
+        )
         professor = cur.fetchone()
         cur.close()
         conn.close()
 
-        if professor:
+        if professor and check_password_hash(professor[2], senha):
             session['professor_id'] = professor[0]
             session['professor_nome'] = professor[1]
             return redirect(url_for('cursos_cadastrados'))
         else:
-            return ("E-mail ou senha incorretos! Cadastre-se primeiro.")
-
+            return render_template(
+                "entrar.html",
+                erro="E-mail ou senha incorretos."
+            )
     return render_template('entrar.html')
 
 
 @app.route('/cadastrar', methods=['GET', 'POST'])
+@login_required
 def cadastrar():
     if request.method == 'POST':
         nome = request.form['nome']
         email = request.form['email']
         senha = request.form['senha']
 
-        conn = conectar()
+        if not nome or not email or not senha:
+            return render_template(
+                "cadastrar.html",
+                erro="Preencha todos os campos."
+            )
+
+        senha_hash = generate_password_hash(senha)
+
+        conn = get_connection()
         cur = conn.cursor()
         try:
-            cur.execute("INSERT INTO professor (nome, email, senha) VALUES (%s, %s, %s)", (nome, email, senha))
+            cur.execute(
+                "INSERT INTO professor (nome, email, senha) VALUES (%s, %s, %s)",
+                (nome, email, senha_hash)
+            )
             conn.commit()
             return redirect(url_for('entrar'))
         except Exception as e:
             conn.rollback()
-            return f"Erro ao cadastrar: {e}"
+            return render_template(
+                "cadastrar.html",
+                erro="Erro ao cadastrar."
+            )
         finally:
             cur.close()
             conn.close()
-
     return render_template('cadastrar.html')
 
 
 @app.route('/cadastrar-turmas', methods=['GET', 'POST'])
+@login_required
 def cadastrar_turmas():
     if 'professor_id' not in session:
         return redirect(url_for('entrar'))
@@ -99,7 +135,7 @@ def cadastrar_turmas():
             except Exception as e:
                 print(f"Erro ao ler linha: {e}")
 
-        conn = conectar()
+        conn = get_connection()
         cur = conn.cursor()
 
         try:
@@ -167,6 +203,7 @@ def cadastrar_turmas():
 
 
 @app.route('/cursos-cadastrados')
+@login_required
 def cursos_cadastrados():
     if 'professor_id' not in session:
         return redirect(url_for('entrar'))
@@ -174,7 +211,7 @@ def cursos_cadastrados():
     id_prof = session['professor_id']
     nome_prof = session.get('professor_nome', 'Professor')
 
-    conn = conectar()
+    conn = get_connection()
     cur = conn.cursor()
 
     cur.execute("SELECT id_turma, nome_turma FROM turma WHERE id_professor = %s", (id_prof,))
@@ -194,8 +231,9 @@ def cursos_cadastrados():
 
 
 @app.route('/classificacao/<int:id_turma>')
+@login_required
 def ver_classificacao(id_turma):
-    conn = conectar()
+    conn = get_connection()
     cur = conn.cursor()
 
     cur.execute("""

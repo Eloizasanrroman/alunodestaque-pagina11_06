@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <title>Login</title>
@@ -8,20 +7,16 @@
 </head>
 
 <body>
-
     <div class="background">
         <div class="container">
-
             <div class="logo">
-                <img src="https://www.precisaocortelaser.com.br/wp-content/uploads/2020/07/logo-senai-1.png"
-                    alt="">
+                <img src="https://www.precisaocortelaser.com.br/wp-content/uploads/2020/07/logo-senai-1.png" alt="">
             </div>
 
             <div class="card">
                 <h2>ENTRE NA SUA CONTA</h2>
 
-                <form method="POST" action="{{ url_for('entrar') }}">
-
+                <form id="formLogin" method="POST" action="{{ url_for('entrar') }}">
                     <div class="input">
                         <span>Email</span>
                         <input type="email" name="email">
@@ -32,18 +27,25 @@
                         <input type="password" name="senha">
                     </div>
 
+                    {% if erro %}
+                        <p class="mensagem-erro">{{ erro }}</p>
+                    {% endif %}
+
                     <button type="submit">ENTRAR</button>
-
                 </form>
-
-                <p class="login">
-                    Não possui uma conta? <a href="{{ url_for('cadastrar') }}">Cadastre-se</a>
-                </p>
-
             </div>
         </div>
+    </div>
 
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+    </div>
 
+    <script>
+    document.getElementById("formLogin").addEventListener("submit", function () {
+        document.getElementById("loading").classList.add("show");
+    });
+    </script>
 </body>
-
 </html>
+

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,23 +8,28 @@
 </head>
 
 <body>
-
     <header>
         <div class="logo">
             <img src="https://www.precisaocortelaser.com.br/wp-content/uploads/2020/07/logo-senai-1.png" alt="Logo SENAI">
         </div>
 
         <div class="sair">
+            <a href="{{ url_for('cadastrar') }}" class="btn">
+                Cadastrar Professor
+            </a>
+
              <a href="{{ url_for('index') }}">
                 <button>
                     <img src="https://cdn-icons-png.flaticon.com/128/126/126467.png" alt="">
                 </button>
-            </a>
+             </a>
         </div>
     </header>
 
     <main>
         <div class="lista" id="listaTurmas">
+            <h2 class="titulo-turmas">Turmas Cadastradas</h2>
+
             {% for turma in turmas %}
                 <a href="{{ url_for('ver_classificacao', id_turma=turma.id) }}" class="link-turma">
                     <button class="btn-turma-item">
@@ -65,7 +69,7 @@
 
            <a href="{{ url_for('cadastrar_turmas') }}" class="btn-fixo">
                 <button class="btn-fixo">CADASTRAR TURMA</button>
-            </a>
+           </a>
 
             <a href="{{ url_for('static', filename='pdf/manual.pdf') }}" download class="btn-fixo">
                 <button class="manual">BAIXAR MANUAL</button>
