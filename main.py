@@ -267,3 +267,4 @@ def ver_classificacao(id_turma):
 
 if __name__ == '__main__':
     app.run(debug=True)
+
